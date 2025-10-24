@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WellnessCare PVT LTD</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <a href="{{ url_for('home') }}" class="sidebar-link active">
+  <i class="fas fa-home"></i> Home
+</a>
+<a href="{{ url_for('contact') }}" class="sidebar-link">
+  <i class="fas fa-envelope"></i> Contact
+</a>
+<a href="{{ url_for('logout') }}" class="sidebar-link">
+  <i class="fas fa-sign-out-alt"></i> Logout
+</a>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    section { padding: 80px 20px; min-height: 70vh; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="#home">🏥 WellnessCare</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+              data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" 
+              aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="#careers">Careers</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+<!-- Sidebar -->
+<div class="sidebar">
+  <a href="{{ url_for('home') }}" class="sidebar-link active">Home</a>
+  <a href="{{ url_for('contact') }}" class="sidebar-link">Contact</a>
+  <a href="{{ url_for('logout') }}" class="sidebar-link">Logout</a>
+</div>
+
+  <!-- Home Section -->
+  <section id="home" class="bg-primary text-white text-center">
+    <div class="container py-5">
+      <h1>Welcome to WellnessCare 🩺</h1>
+      <p class="lead">Your trusted healthcare partner</p>
+      <a href="{{ url_for('login') }}" class="btn btn-light btn-lg mt-3">Book an Appointment</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-5 bg-light text-center">
+    <div class="container">
+      <h2>About Us</h2>
+      <p class="lead">WellnessCare.PVT LTD is dedicated to providing world-class healthcare consultation with compassion and technology in various hospitals.</p>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-5 text-center">
+    <div class="container">
+      <h2>Features</h2>
+      <div class="row mt-4">
+        <div class="col-md-4 mb-3">
+          <div class="card p-3 shadow-sm">
+            <h5>24/7 Support</h5>
+            <p>Our doctors are available round the clock.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card p-3 shadow-sm">
+            <h5>Expert Doctors</h5>
+            <p>We have specialists across all medical fields.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card p-3 shadow-sm">
+            <h5>Modern Equipment</h5>
+            <p>Advanced labs and diagnostic technology.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-5 bg-light text-center">
+    <div class="container">
+      <h2>Our Services</h2>
+      <div class="row mt-4">
+        <div class="col-md-3 mb-3"><div class="card p-3 shadow-sm">Neurology</div></div>
+        <div class="col-md-3 mb-3"><div class="card p-3 shadow-sm">Gynecology</div></div>
+        <div class="col-md-3 mb-3"><div class="card p-3 shadow-sm">Orthopedics</div></div>
+        <div class="col-md-3 mb-3"><div class="card p-3 shadow-sm">Cardiology</div></div>
+      </div>
+    </div>
+  </section>
+
+<!-- Gallery Section -->
+<section id="gallery" class="py-5 text-center">
+  <div class="container">
+    <h2>Gallery</h2>
+    <div class="row mt-4">
+      {% if gallery_images %}
+        {% for image in gallery_images %}
+        <div class="col-md-4 mb-3">
+          <img src="{{ url_for('static', filename=image) }}" class="img-fluid rounded shadow" alt="Gallery Image">
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-muted">No images in the gallery yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+
+  <!-- Careers Section -->
+  <section id="careers" class="py-5 bg-light text-center">
+   <div class="container mt-5">
+  <h2 class="text-center text-primary mb-4">Gallery</h2>
+  <div class="row">
+    {% for i in range(1, 6) %}  <!-- Change 6 to the number of images you have -->
+    <div class="col-md-4 mb-3">
+      <img src="{{ url_for('static', filename='gallery/image' ~ i ~ '.png') }}" class="img-fluid rounded" alt="Gallery Image {{ i }}">
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-5 text-center">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <p>Email: contact@wellnesscare.com | Phone: +91 98765 43210</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center p-3">
+    <p>&copy; 2025 WellnessCare PVT LTD. All Rights Reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
